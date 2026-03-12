@@ -1,7 +1,42 @@
 const express = require('express');
 const router = express.Router();
+const path = require('path');
+const fs = require('fs');
+const multer = require('multer');
 const TeamMember = require('../models/TeamMember');
 const Testimonial = require('../models/Testimonial');
+
+// ── TEAM PHOTO UPLOAD ─────────────────────────────────────────────────────────
+
+// Ensure upload directory exists
+const uploadDir = path.join(__dirname, '../uploads/team');
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => cb(null, uploadDir),
+    filename: (req, file, cb) => {
+        const ext = path.extname(file.originalname).toLowerCase();
+        cb(null, `team-${Date.now()}${ext}`);
+    },
+});
+
+const upload = multer({
+    storage,
+    limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB max
+    fileFilter: (req, file, cb) => {
+        const allowed = /jpeg|jpg|png|gif|webp/;
+        const ok = allowed.test(path.extname(file.originalname).toLowerCase()) &&
+                   allowed.test(file.mimetype);
+        ok ? cb(null, true) : cb(new Error('Only image files are allowed (jpg, png, gif, webp)'));
+    },
+});
+
+// POST /api/site/team/upload-photo
+router.post('/team/upload-photo', upload.single('photo'), (req, res) => {
+    if (!req.file) return res.status(400).json({ success: false, message: 'No file uploaded' });
+    const url = `/uploads/team/${req.file.filename}`;
+    res.json({ success: true, url });
+});
 
 // ── TEAM MEMBERS ─────────────────────────────────────────────────────────────
 
@@ -12,6 +47,7 @@ router.get('/team', async (req, res) => {
         res.json({ success: true, data: members });
     } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 });
+
 
 // GET all (including inactive) - admin
 router.get('/team/all', async (req, res) => {

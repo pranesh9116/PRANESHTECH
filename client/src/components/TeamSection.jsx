@@ -2,13 +2,8 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Github, Linkedin, Twitter } from 'lucide-react';
 import api from '../utils/api';
+import { getPhotoUrl } from '../utils/photoUrl';
 
-const DEFAULT_TEAM = [
-    { _id: '1', name: 'Pranesh Kumar', role: 'Founder & CEO', image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', color: '#5b6ef5', github: '#', linkedin: '#', twitter: '#' },
-    { _id: '2', name: 'Ananya Rao', role: 'Lead Frontend Developer', image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', color: '#e040fb', github: '#', linkedin: '#', twitter: '#' },
-    { _id: '3', name: 'Karthik Nair', role: 'Backend Architect', image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', color: '#00e5ff', github: '#', linkedin: '#', twitter: '#' },
-    { _id: '4', name: 'Divya Sharma', role: 'UI/UX Designer', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', color: '#7c3aed', github: '#', linkedin: '#', twitter: '#' },
-];
 
 function TeamCard({ member, index }) {
     const ref = useRef(null);
@@ -21,7 +16,7 @@ function TeamCard({ member, index }) {
                 <div className="absolute -inset-1.5 rounded-full border border-dashed opacity-0 group-hover:opacity-100 transition-all duration-500 rotate-0 group-hover:rotate-180" style={{ borderColor: member.color }} />
                 <div className="w-40 h-40 rounded-full select-none overflow-hidden relative z-10 border-2 border-dark-800 shadow-xl group-hover:border-transparent transition-colors duration-300 pointer-events-none">
                     {member.image
-                        ? <img src={member.image} alt={member.name} className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
+                        ? <img src={getPhotoUrl(member.image)} alt={member.name} className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
                         : <div className="w-full h-full flex items-center justify-center text-white font-bold text-3xl" style={{ background: member.color }}>{member.name?.[0]}</div>
                     }
                     <div className="absolute inset-0 bg-gradient-to-t from-dark-900/60 via-transparent to-transparent opacity-60" />
@@ -41,13 +36,16 @@ function TeamCard({ member, index }) {
 export default function TeamSection() {
     const titleRef = useRef(null);
     const inView = useInView(titleRef, { once: true });
-    const [team, setTeam] = useState(DEFAULT_TEAM);
+    const [team, setTeam] = useState([]);
 
     useEffect(() => {
         api.get('/site/team')
             .then(({ data }) => { if (data?.data?.length) setTeam(data.data); })
             .catch(() => { });
     }, []);
+
+    // Hide the whole section until at least one member is in the DB
+    if (team.length === 0) return null;
 
     return (
         <section id="team" className="py-24 bg-dark-900 overflow-hidden relative">
