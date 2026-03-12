@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-900 text-white font-sans;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white transition-all duration-300;
+    background: linear-gradient(90deg, #5b6ef5, #e040fb);
+    @apply hover:shadow-glow-primary hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white border border-white/20 backdrop-blur-sm transition-all duration-300;
+    @apply hover:border-primary-500 hover:bg-primary-500/10 hover:scale-105 active:scale-95;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/10 backdrop-blur-sm;
+    background: rgba(255, 255, 255, 0.03);
+    @apply hover:border-primary-500/30 hover:shadow-card-hover transition-all duration-300;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #5b6ef5, #e040fb);
+  }
+
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #00e5ff, #5b6ef5);
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-display font-bold;
+  }
+
+  .nav-link {
+    @apply text-gray-300 hover:text-white transition-colors duration-200 font-medium text-sm;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-white/10 bg-dark-600/50 text-white placeholder-gray-500 outline-none;
+    @apply focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-300;
+  }
+
+  .glow-dot {
+    @apply absolute rounded-full blur-3xl pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .writing-vertical {
+    writing-mode: vertical-rl;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d42d0;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5b6ef5;
+}
+
+/* Particles / animated bg dots */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+}

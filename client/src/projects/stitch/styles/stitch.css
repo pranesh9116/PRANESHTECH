@@ -1,0 +1,128 @@
+/* ───────────────────────────────────────────
+   Stitch — Project Stylesheet
+   All rules are scoped under .stitch-app
+─────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap');
+
+.stitch-app {
+  --s-bg:       #0a0a10;
+  --s-surface:  #13131f;
+  --s-border:   rgba(255,255,255,0.06);
+  --s-primary:  #6c63ff;
+  --s-pink:     #e040fb;
+  --s-cyan:     #00e5ff;
+  --s-text:     #e8e8f0;
+  --s-muted:    #7a7a9a;
+  --s-radius:   1rem;
+
+  font-family: 'Inter', sans-serif;
+  background: var(--s-bg);
+  color: var(--s-text);
+  min-height: 100vh;
+}
+
+/* Typography */
+.stitch-app .s-display {
+  font-family: 'Syne', sans-serif;
+}
+
+/* Layout */
+.stitch-app .s-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Gradient text */
+.stitch-app .s-gradient-text {
+  background: linear-gradient(135deg, var(--s-primary) 0%, var(--s-pink) 50%, var(--s-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Cards */
+.stitch-app .s-card {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: var(--s-radius);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.stitch-app .s-card:hover {
+  border-color: rgba(108, 99, 255, 0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(108, 99, 255, 0.1);
+}
+
+/* Buttons */
+.stitch-app .s-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: linear-gradient(135deg, var(--s-primary), var(--s-pink));
+  color: #fff;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.stitch-app .s-btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(108, 99, 255, 0.4);
+}
+
+.stitch-app .s-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: transparent;
+  color: var(--s-text);
+  border: 1px solid var(--s-border);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: border-color 0.25s, color 0.25s, transform 0.2s;
+  cursor: pointer;
+}
+.stitch-app .s-btn-outline:hover {
+  border-color: var(--s-primary);
+  color: var(--s-primary);
+  transform: translateY(-2px);
+}
+
+/* Badge */
+.stitch-app .s-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(108, 99, 255, 0.12);
+  border: 1px solid rgba(108, 99, 255, 0.25);
+  color: var(--s-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Section spacing */
+.stitch-app section {
+  padding: 6rem 0;
+}
+.stitch-app section:first-of-type {
+  padding-top: 0;
+}
+
+/* Scrollbar */
+.stitch-app ::-webkit-scrollbar { width: 6px; }
+.stitch-app ::-webkit-scrollbar-track { background: var(--s-bg); }
+.stitch-app ::-webkit-scrollbar-thumb { background: rgba(108,99,255,0.4); border-radius: 3px; }
