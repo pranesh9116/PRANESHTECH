@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from 'react';
+import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     LayoutDashboard, FolderKanban, FileText, MessageSquare, Settings,
-    LogOut, Bell, ChevronDown, Rocket, HelpCircle
+    LogOut, Bell, HelpCircle, User
 } from 'lucide-react';
 
 const navItems = [
@@ -17,7 +18,18 @@ const navItems = [
 export default function ClientLayout() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
-    const [showDropdown, setShowDropdown] = useState(false);
+    const [showProfile, setShowProfile] = useState(false);
+    const profileRef = useRef(null);
+
+    useEffect(() => {
+        const handler = (e) => {
+            if (profileRef.current && !profileRef.current.contains(e.target)) {
+                setShowProfile(false);
+            }
+        };
+        document.addEventListener('mousedown', handler);
+        return () => document.removeEventListener('mousedown', handler);
+    }, []);
 
     const handleLogout = () => { logout(); navigate('/client/login'); };
 
@@ -67,7 +79,7 @@ export default function ClientLayout() {
 
                 {/* User footer */}
                 <div className="px-3 py-4 border-t border-white/5">
-                    <div className="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-white/5 cursor-pointer group" onClick={handleLogout}>
+                    <div className="flex items-center gap-3 px-2 py-2 rounded-xl cursor-pointer group">
                         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
                             {user?.name?.[0]?.toUpperCase() || 'C'}
                         </div>
@@ -75,7 +87,9 @@ export default function ClientLayout() {
                             <p className="text-white text-xs font-semibold truncate">{user?.name || 'Client'}</p>
                             <p className="text-gray-500 text-[10px] truncate">{user?.company || 'Premium Account'}</p>
                         </div>
-                        <LogOut size={14} className="text-gray-600 group-hover:text-red-400 transition-colors" />
+                        <button onClick={handleLogout} title="Logout" className="text-gray-600 hover:text-red-400 transition-colors">
+                            <LogOut size={14} />
+                        </button>
                     </div>
                 </div>
             </aside>
@@ -90,14 +104,52 @@ export default function ClientLayout() {
                             <Bell size={17} />
                             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-indigo-500 rounded-full border-2 border-[#0d0d18]" />
                         </button>
-                        <div className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/5 border border-white/8 cursor-pointer hover:bg-white/8 transition-all">
-                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-xs">
-                                {user?.name?.[0]?.toUpperCase() || 'C'}
-                            </div>
-                            <div className="text-right hidden sm:block">
-                                <p className="text-white text-xs font-semibold leading-none">{user?.name}</p>
-                                <p className="text-gray-500 text-[10px] mt-0.5">{user?.company || 'Premium Partner'}</p>
-                            </div>
+                        {/* Profile icon with dropdown */}
+                        <div className="relative" ref={profileRef}>
+                            <button
+                                onClick={() => setShowProfile(!showProfile)}
+                                className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/5 border border-white/8 cursor-pointer hover:bg-white/8 transition-all"
+                            >
+                                <div className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-xs">
+                                    {user?.name?.[0]?.toUpperCase() || 'C'}
+                                </div>
+                                <div className="text-right hidden sm:block">
+                                    <p className="text-white text-xs font-semibold leading-none">{user?.name}</p>
+                                    <p className="text-gray-500 text-[10px] mt-0.5">{user?.company || 'Premium Partner'}</p>
+                                </div>
+                            </button>
+
+                            <AnimatePresence>
+                                {showProfile && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                                        transition={{ duration: 0.15 }}
+                                        className="absolute right-0 top-12 w-52 bg-[#13131f] border border-white/8 rounded-2xl shadow-2xl overflow-hidden z-50"
+                                    >
+                                        <div className="px-4 py-3 border-b border-white/5">
+                                            <p className="text-sm font-semibold text-white truncate">{user?.name}</p>
+                                            <p className="text-xs text-gray-500 truncate mt-0.5">{user?.email}</p>
+                                        </div>
+                                        <div className="p-2 space-y-1">
+                                            <Link
+                                                to="/client/profile"
+                                                onClick={() => setShowProfile(false)}
+                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-all"
+                                            >
+                                                <User size={14} /> My Profile
+                                            </Link>
+                                            <button
+                                                onClick={handleLogout}
+                                                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-red-400 hover:bg-red-400/10 transition-all w-full"
+                                            >
+                                                <LogOut size={14} /> Logout
+                                            </button>
+                                        </div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
                         </div>
                     </div>
                 </header>

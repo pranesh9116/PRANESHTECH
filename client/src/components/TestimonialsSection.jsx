@@ -30,7 +30,7 @@ export default function TestimonialsSection() {
     return (
         <section id="testimonials" className="py-24 bg-dark-800/30">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <motion.div ref={titleRef} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} className="text-center mb-16">
+                <motion.div ref={titleRef} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} style={{ position: 'relative' }} className="text-center mb-16">
                     <span className="text-sm font-semibold text-accent-purple uppercase tracking-widest mb-3 block">Client Reviews</span>
                     <h2 className="section-title mb-4">What Clients <span className="text-gradient">Say About Us</span></h2>
                 </motion.div>

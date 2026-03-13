@@ -30,6 +30,7 @@ import AdminUserManagementPage from './admin/pages/UserManagementPage';
 import AdminClientDataPage from './admin/pages/ClientDataPage';
 import AdminEmployeeDataPage from './admin/pages/EmployeeDataPage';
 import AdminProposalsPage from './admin/pages/ProposalsPage';
+import AdminProfilePage from './admin/pages/ProfilePage';
 
 // Project Imports
 import StitchApp from './projects/stitch';
@@ -60,6 +61,7 @@ import ClientProjectsPage from './client/pages/ProjectsPage';
 import ClientInvoicesPage from './client/pages/InvoicesPage';
 import ClientMessagesPage from './client/pages/MessagesPage';
 import ClientSettingsPage from './client/pages/SettingsPage';
+import ClientProfilePage from './client/pages/ProfilePage';
 
 function Layout({ children }) {
   return (
@@ -114,11 +116,12 @@ function AdminApp() {
         >
           <Route index element={<AdminDashboardPage />} />
           <Route path="content" element={<AdminContentPage />} />
-          <Route path="clients" element={<AdminUserManagementPage />} />
+          <Route path="users" element={<AdminUserManagementPage />} />
           <Route path="settings" element={<AdminSettingsPage />} />
           <Route path="client-data" element={<AdminClientDataPage />} />
           <Route path="employee-data" element={<AdminEmployeeDataPage />} />
           <Route path="proposals" element={<AdminProposalsPage />} />
+          <Route path="profile" element={<AdminProfilePage />} />
         </Route>
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
@@ -222,6 +225,7 @@ function ClientPortalApp() {
           <Route path="invoices" element={<ClientInvoicesPage />} />
           <Route path="messages" element={<ClientMessagesPage />} />
           <Route path="settings" element={<ClientSettingsPage />} />
+          <Route path="profile" element={<ClientProfilePage />} />
         </Route>
         <Route path="*" element={<Navigate to="/client" replace />} />
       </Routes>

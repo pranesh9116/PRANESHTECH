@@ -75,6 +75,7 @@ export default function ContactSection() {
                         initial={{ opacity: 0, x: -40 }}
                         animate={inView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.7, ease: "easeOut" }}
+                        style={{ position: 'relative' }}
                         className="space-y-10"
                     >
                         {/* Brand Logo (Optional inline display as per mockup) */}

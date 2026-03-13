@@ -51,7 +51,8 @@ function StatCard({ stat, index }) {
             transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
             style={{
                 boxShadow: `0 20px 50px -10px ${stat.glowColor}`,
-                borderBottom: `4px solid ${stat.textColor}`
+                borderBottom: `4px solid ${stat.textColor}`,
+                position: 'relative',
             }}
             className="bg-[#ececf3] rounded-3xl p-8 flex flex-col items-center justify-center text-center transform hover:-translate-y-2 transition-transform duration-300 relative overflow-hidden"
         >

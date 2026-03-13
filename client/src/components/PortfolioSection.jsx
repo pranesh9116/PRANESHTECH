@@ -66,6 +66,7 @@ function ProjectCard({ project, index }) {
             initial={{ opacity: 0, y: 50 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: index * 0.08 }}
+            style={{ position: 'relative' }}
             className={`flex flex-col glass-card rounded-2xl border border-white/10 overflow-hidden group hover:border-white/20 transition-all duration-300 hover:-translate-y-2`}
         >
             {/* Card Image / Color Block */}

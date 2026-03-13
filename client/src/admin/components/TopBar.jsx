@@ -1,17 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bell, Search, Info, Mail, DollarSign, Calendar, CheckCircle } from 'lucide-react';
+import { Bell, Search, Mail, DollarSign, CheckCircle, User, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import api from '../api';
 
 export default function TopBar({ title, collapsed }) {
-    const { user } = useAuth();
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
     const offset = collapsed ? 'lg:ml-16' : 'lg:ml-60';
     const [notifications, setNotifications] = useState([]);
     const [unreadCount, setUnreadCount] = useState(0);
     const [showPopup, setShowPopup] = useState(false);
+    const [showProfile, setShowProfile] = useState(false);
     const popupRef = useRef(null);
+    const profileRef = useRef(null);
 
     const loadNotifications = () => {
         api.get('/system/notifications').then(({ data }) => {
@@ -32,6 +35,9 @@ export default function TopBar({ title, collapsed }) {
         const handleClickOutside = (event) => {
             if (popupRef.current && !popupRef.current.contains(event.target)) {
                 setShowPopup(false);
+            }
+            if (profileRef.current && !profileRef.current.contains(event.target)) {
+                setShowProfile(false);
             }
         };
         document.addEventListener('mousedown', handleClickOutside);
@@ -145,8 +151,47 @@ export default function TopBar({ title, collapsed }) {
                             )}
                         </AnimatePresence>
                     </div>
-                    <div className="w-9 h-9 rounded-full bg-btn-gradient flex items-center justify-center text-sm font-bold shadow-glow-primary hover:shadow-glow-pink transition-shadow cursor-pointer">
-                        {user?.name?.[0]?.toUpperCase() || 'A'}
+                    {/* Profile Icon with Dropdown */}
+                    <div className="relative" ref={profileRef}>
+                        <button
+                            onClick={() => setShowProfile(!showProfile)}
+                            className="w-9 h-9 rounded-full bg-btn-gradient flex items-center justify-center text-sm font-bold shadow-glow-primary hover:shadow-glow-pink transition-shadow cursor-pointer"
+                            title="My Profile"
+                        >
+                            {user?.name?.[0]?.toUpperCase() || 'A'}
+                        </button>
+
+                        <AnimatePresence>
+                            {showProfile && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                    exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                                    transition={{ duration: 0.15 }}
+                                    className="absolute right-0 top-12 w-52 bg-dark-800 border border-dark-600 rounded-2xl shadow-2xl overflow-hidden z-50"
+                                >
+                                    <div className="px-4 py-3 border-b border-dark-700 bg-dark-900/50">
+                                        <p className="text-sm font-semibold text-white truncate">{user?.name}</p>
+                                        <p className="text-xs text-gray-500 truncate mt-0.5">{user?.email}</p>
+                                    </div>
+                                    <div className="p-2 space-y-1">
+                                        <Link
+                                            to="/admin/profile"
+                                            onClick={() => setShowProfile(false)}
+                                            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-all"
+                                        >
+                                            <User size={15} /> My Profile
+                                        </Link>
+                                        <button
+                                            onClick={() => { logout(); navigate('/admin/login'); }}
+                                            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-red-400 hover:bg-red-400/10 transition-all w-full"
+                                        >
+                                            <LogOut size={15} /> Logout
+                                        </button>
+                                    </div>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
                     </div>
                 </div>
             </div>

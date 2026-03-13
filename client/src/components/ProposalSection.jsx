@@ -62,6 +62,7 @@ export default function ProposalSection() {
                     initial={{ opacity: 0, y: 30 }}
                     animate={inView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.7 }}
+                    style={{ position: 'relative' }}
                     className="text-center mb-12"
                 >
                     <span className="text-sm font-semibold text-accent-cyan uppercase tracking-widest mb-3 block">

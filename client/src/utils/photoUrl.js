@@ -2,22 +2,28 @@
  * Resolves a team member photo path to a full URL.
  *
  * - Uploaded photos from the server arrive as "/uploads/team/filename.jpg"
- *   → prefix with the API server origin so the browser can fetch them.
+ *   In development: Vite proxies /uploads → http://localhost:5000, so we use
+ *   the path as-is (relative) — no hardcoded origin needed.
+ *   In production (behind Nginx same-origin proxy): also works as-is.
+ *   If VITE_API_URL is explicitly set (e.g. a remote server), we strip /api
+ *   and prepend the origin.
+ *
  * - External URLs (https://...) are returned unchanged.
  * - Empty / null → return empty string (caller shows initials fallback).
- *
- * The API server origin is read from VITE_API_URL env variable if set,
- * otherwise defaults to http://localhost:5000 for local dev.
- * In production behind Nginx (same origin proxy), '/uploads/...' works as-is.
  */
-const API_ORIGIN =
-    import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+const EXPLICIT_ORIGIN = import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL.replace('/api', '').replace(/\/$/, '')
+    : null;
 
 export function getPhotoUrl(image) {
     if (!image) return '';
-    // Already a full URL (http / https / data: )
+    // Already a full URL (http / https / data:)
     if (/^https?:\/\/|^data:/.test(image)) return image;
     // Server-uploaded path like /uploads/team/team-xxx.jpg
-    if (image.startsWith('/uploads/')) return `${API_ORIGIN}${image}`;
+    if (image.startsWith('/uploads/')) {
+        // If an explicit remote API URL is configured, prefix with its origin
+        // Otherwise rely on the Vite dev proxy (or Nginx in production) — use relative path
+        return EXPLICIT_ORIGIN ? `${EXPLICIT_ORIGIN}${image}` : image;
+    }
     return image;
 }

@@ -36,6 +36,7 @@ function MemberModal({ member, onClose, onSaved }) {
             });
             if (data.success) {
                 setForm(f => ({ ...f, image: data.url }));
+                setPreview(getPhotoUrl(data.url)); // resolve for preview
             } else {
                 setUploadErr(data.message || 'Upload failed');
             }
@@ -110,7 +111,7 @@ function MemberModal({ member, onClose, onSaved }) {
                             <div className="w-20 h-20 rounded-full overflow-hidden flex-shrink-0 border-2 border-dark-700 flex items-center justify-center"
                                 style={{ background: preview ? '#111' : form.color + '22' }}>
                                 {preview
-                                    ? <img src={getPhotoUrl(preview)} alt="preview" className="w-full h-full object-cover"
+                                    ? <img src={preview} alt="preview" className="w-full h-full object-cover"
                                         onError={() => setPreview('')} />
                                     : <span className="text-white font-bold text-2xl" style={{ color: form.color }}>
                                         {form.name?.[0]?.toUpperCase() || '?'}
